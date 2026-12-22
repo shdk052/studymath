@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרגול למבחן במתמטיקה — כיתה ט׳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0d5e6e;--primary-dark:#0a4855;--accent:#1595ad;--bg:#eef6f7;--card:#ffffff;--text:#17323a;--muted:#5b767e;--line:#d5e6ea;--soft:#e2f0f3;--good:#1c8a4d;--good-bg:#e4f5ea;--bad:#c0392b;--bad-bg:#fdecea;--warn-bg:#fff6dd;--warn:#8a6d00;--shadow:0 4px 18px rgba(10,72,85,.10);--radius:18px}
+[data-theme="dark"]{--bg:#0b2229;--card:#12333d;--text:#e8f4f6;--muted:#a7c3ca;--line:#1f4a56;--soft:#173f4b;--good-bg:#123d28;--bad-bg:#47201c;--warn-bg:#453a12;--warn:#f2d67c;--shadow:0 4px 18px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;font-family:"Varela Round","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+button,input,select,textarea{font-family:"Varela Round","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px calc(30px + env(safe-area-inset-bottom))}
+header.hero{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);position:relative}
+header.hero h1{margin:0 0 6px;font-size:clamp(26px,6vw,38px);font-weight:400}
+header.hero p{margin:0;opacity:.92}
+.theme-btn{position:absolute;inset-inline-end:16px;top:16px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;color:var(--primary);font-weight:400}
+[data-theme="dark"] .stat b{color:var(--accent)}
+.stat span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:20px;font-weight:400;color:var(--primary)}
+[data-theme="dark"] .card h3{color:var(--accent)}
+.card p{margin:0 0 12px;color:var(--muted)}
+.badge{display:inline-block;background:var(--soft);color:var(--primary);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:10px}
+[data-theme="dark"] .badge{color:var(--accent)}
+.btn{background:var(--primary);color:#fff;border:none;border-radius:14px;padding:12px 20px;font-size:17px;cursor:pointer;min-height:48px;transition:transform .08s,background .15s}
+.btn:hover{background:var(--primary-dark)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+[data-theme="dark"] .btn.ghost{color:var(--accent);border-color:var(--accent)}
+.btn.big{font-size:19px;padding:14px 28px;width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1}
+.exam-banner{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.exam-banner h2{margin:0 0 6px;font-weight:400}
+.exam-banner .btn{background:#fff;color:var(--primary-dark)}
+.hidden{display:none!important}
+h2.page{font-size:28px;font-weight:400;color:var(--primary);margin:8px 0 14px}
+[data-theme="dark"] h2.page{color:var(--accent)}
+.theory-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.theory-card h3{margin:0 0 10px;font-weight:400;color:var(--primary);font-size:21px}
+[data-theme="dark"] .theory-card h3{color:var(--accent)}
+.theory-card ul,.theory-card ol{margin:0;padding-inline-start:24px}
+.theory-card li{margin-bottom:9px}
+.trap{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.step{background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0}
+.math{unicode-bidi:isolate;direction:ltr;display:inline-block;font-size:1.05em}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;direction:ltr;unicode-bidi:isolate}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 8px 2px}
+.frac>span:last-child{padding:2px 8px 0}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.progress{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0 16px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:999px;transition:width .3s}
+.level{font-size:14px;border-radius:999px;padding:2px 12px;background:var(--soft);color:var(--primary)}
+[data-theme="dark"] .level{color:var(--accent)}
+.timer{font-size:20px;background:var(--soft);border-radius:12px;padding:4px 16px;direction:ltr}
+.timer.low{background:var(--bad-bg);color:var(--bad)}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.q-prompt{font-size:20px;margin-bottom:8px}
+.q-math{font-size:26px;text-align:center;margin:16px 0;direction:ltr;unicode-bidi:isolate}
+.diagram{text-align:center;margin:10px 0}
+.diagram svg{max-width:100%;height:auto}
+.diagram text{font-family:"Varela Round",sans-serif;fill:var(--text)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.opt{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:14px;font-size:18px;cursor:pointer;color:var(--text);min-height:52px}
+.opt:hover{border-color:var(--accent)}
+.opt.selected{border-color:var(--primary);background:var(--primary);color:#fff}
+.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--text)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--text)}
+input.answer{width:100%;font-size:20px;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);direction:ltr;text-align:left}
+input.answer:focus{outline:3px solid var(--accent);border-color:var(--primary)}
+label.field{display:block;margin:14px 0 6px;color:var(--muted)}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.keys button{background:var(--soft);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 14px;font-size:17px;cursor:pointer;min-width:44px;min-height:44px;direction:ltr}
+.hint-box{background:var(--warn-bg);border-radius:14px;padding:14px 18px;margin-top:14px}
+.feedback{border-radius:14px;padding:16px 18px;margin-top:16px}
+.feedback.good{background:var(--good-bg)}
+.feedback.bad{background:var(--bad-bg)}
+.feedback h3{margin:0 0 8px;font-weight:400}
+.solution{margin-top:10px}
+.solution .step{background:rgba(255,255,255,.45)}
+[data-theme="dark"] .solution .step{background:rgba(0,0,0,.2)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:15px}
+.dot.current{border-color:var(--primary);background:var(--primary);color:#fff}
+.dot.answered{background:var(--soft);border-color:var(--accent)}
+.dot.current.answered{background:var(--primary)}
+.result-score{font-size:56px;text-align:center;color:var(--primary);margin:6px 0}
+[data-theme="dark"] .result-score{color:var(--accent)}
+details.review{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+details.review summary{cursor:pointer;font-size:17px}
+details.review .ok{color:var(--good)}
+details.review .no{color:var(--bad)}
+table.breakdown{width:100%;border-collapse:collapse;margin:14px 0}
+table.breakdown td,table.breakdown th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right}
+.footer-actions{margin-top:22px;text-align:center}
+.footer-actions .btn{margin:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:600px){.options{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:21px}.q-math{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="theme-btn" id="btn-theme" aria-label="החלפת מצב כהה ובהיר">🌙 מצב כהה</button>
+  <h1>תרגול למבחן במתמטיקה 📐</h1>
+  <p>חמשת נושאי המבחן של כיתה ט׳ — סיכום חומר, תרגול עם רמזים ופתרון מנומק, וסימולציית מבחן אמיתית.</p>
+</header>
+
+<main>
+<section id="view-home">
+  <div class="stats">
+    <div class="stat"><b id="stat-done">0/5</b><span>נושאים שהושלמו</span></div>
+    <div class="stat"><b id="stat-answered">0</b><span>שאלות שנענו</span></div>
+    <div class="stat"><b id="stat-exam">—</b><span>שיא בסימולציה</span></div>
+  </div>
+  <div class="grid" id="topic-grid"></div>
+  <div class="exam-banner">
+    <h2>📝 סימולציית מבחן</h2>
+    <p>15 שאלות — שלוש מכל נושא, בכל רמות הקושי. 25 דקות, בלי רמזים ובלי משוב באמצע. אפשר לנווט בין השאלות ולשנות תשובות עד ההגשה.</p>
+    <button class="btn big" id="btn-exam">התחל סימולציה</button>
+  </div>
+  <div class="card hidden" id="mistakes-card">
+    <h3>🔁 חזרה על טעויות</h3>
+    <p id="mistakes-text"></p>
+    <button class="btn" id="btn-mistakes">תרגל את הטעויות שלי</button>
+  </div>
+  <div class="footer-actions">
+    <button class="btn ghost" id="btn-download">הורד את קובץ ה־HTML</button>
+    <button class="btn ghost" id="btn-copy">העתק את הקוד</button>
+  </div>
+</section>
+
+<section id="view-theory" class="hidden">
+  <button class="btn ghost" data-home>→ חזרה לבית</button>
+  <h2 class="page" id="theory-title"></h2>
+  <div id="theory-body"></div>
+  <button class="btn big" id="btn-theory-practice">התחל לתרגל את הנושא</button>
+</section>
+
+<section id="view-quiz" class="hidden">
+  <div class="q-head">
+    <button class="btn ghost" id="btn-quit">✕ יציאה</button>
+    <span id="quiz-title"></span>
+    <span class="timer hidden" id="timer">25:00</span>
+    <span id="quiz-counter"></span>
+  </div>
+  <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
+  <div class="dots hidden" id="exam-dots"></div>
+  <div class="q-card">
+    <span class="level" id="q-level"></span>
+    <div class="q-prompt" id="q-prompt"></div>
+    <div class="diagram hidden" id="q-diagram"></div>
+    <div class="q-math hidden" id="q-math"></div>
+    <div id="q-input-area"></div>
+    <div class="hint-box hidden" id="q-hint"></div>
+    <div class="feedback hidden" id="q-feedback" aria-live="polite"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn ghost hidden" id="btn-prev">→ הקודמת</button>
+      <button class="btn ghost" id="btn-hint">💡 רמז</button>
+      <button class="btn" id="btn-main">בדוק תשובה</button>
+    </div>
+  </div>
+</section>
+
+<section id="view-results" class="hidden">
+  <h2 class="page" id="results-title">התוצאה שלך</h2>
+  <div class="card">
+    <div class="result-score" id="results-score"></div>
+    <p style="text-align:center" id="results-text"></p>
+    <div id="results-breakdown"></div>
+  </div>
+  <h2 class="page">סקירת השאלות</h2>
+  <div id="results-review"></div>
+  <div class="row" style="margin-top:18px">
+    <button class="btn" id="btn-again">נסה שוב</button>
+    <button class="btn ghost hidden" id="btn-retry-mistakes">תרגל רק את הטעויות</button>
+    <button class="btn ghost" data-home>חזרה לבית</button>
+  </div>
+</section>
+</main>
+</div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none" class="hidden"></canvas>
+
+<script>
+"use strict";
+const TOPICS = [{"id": "factor", "icon": "🧩", "name": "פתרון משוואות בעזרת פירוק לגורמים", "desc": "גורם משותף, הפרש ריבועים, טרינום וחוק המכפלה האפס", "theory": {"rules": ["<b>חוק המכפלה האפס:</b> אם מכפלה של שני גורמים שווה לאפס, לפחות אחד מהם שווה לאפס. זה הלב של כל השיטה.", "<b>גורם משותף:</b> מוציאים את הגורם המשותף הגדול ביותר מכל האיברים, למשל <span class=\"math\" dir=\"ltr\">x² − 5x = x(x − 5)</span>.", "<b>הפרש ריבועים:</b> <span class=\"math\" dir=\"ltr\">a² − b² = (a − b)(a + b)</span>.", "<b>טרינום:</b> ב־<span class=\"math\" dir=\"ltr\">x² + bx + c</span> מחפשים שני מספרים שמכפלתם <span class=\"math\" dir=\"ltr\">c</span> וסכומם <span class=\"math\" dir=\"ltr\">b</span>.", "<b>אסור לחלק ב־x!</b> חילוק ב־x עלול למחוק את הפתרון <span class=\"math\" dir=\"ltr\">x = 0</span>. במקום זה מעבירים הכול לאגף אחד ומפרקים."], "method": ["מעבירים את כל האיברים לאגף אחד, כך שבאגף השני נשאר 0.", "מפרקים לגורמים: גורם משותף קודם, אחר כך הפרש ריבועים או טרינום.", "משווים כל גורם לאפס בנפרד (חוק המכפלה האפס).", "פותרים כל משוואה פשוטה ובודקים שמצאנו את כל הפתרונות."], "example": {"q": "פתרו: <span class=\"math\" dir=\"ltr\">x² − 7x + 10 = 0</span>", "steps": ["מחפשים שני מספרים שמכפלתם 10 וסכומם <span class=\"math\" dir=\"ltr\">−7</span>: המספרים הם <span class=\"math\" dir=\"ltr\">−2</span> ו־<span class=\"math\" dir=\"ltr\">−5</span>.", "לכן הפירוק הוא <span class=\"math\" dir=\"ltr\">(x − 2)(x − 5) = 0</span>.", "לפי חוק המכפלה האפס: <span class=\"math\" dir=\"ltr\">x − 2 = 0</span> או <span class=\"math\" dir=\"ltr\">x − 5 = 0</span>.", "הפתרונות: <span class=\"math\" dir=\"ltr\">x = 2</span> או <span class=\"math\" dir=\"ltr\">x = 5</span>. בדיקה: <span class=\"math\" dir=\"ltr\">4 − 14 + 10 = 0</span> ✓"]}, "trap": "הטעות הכי נפוצה: במשוואה <span class=\"math\" dir=\"ltr\">x² = 7x</span> לחלק ב־x ולקבל רק <span class=\"math\" dir=\"ltr\">x = 7</span>. הפתרון <span class=\"math\" dir=\"ltr\">x = 0</span> הולך לאיבוד! תמיד מעבירים אגף ומפרקים."}, "questions": [{"level": 1, "type": "input", "answer": [0, 5], "prompt": "פתרו את המשוואה:", "math": "x² − 5x = 0", "hint": "יש גורם משותף לשני האיברים.", "steps": ["מוציאים x כגורם משותף: <span class=\"math\" dir=\"ltr\">x(x − 5) = 0</span>.", "לפי חוק המכפלה האפס, אחד הגורמים שווה לאפס.", "לכן <span class=\"math\" dir=\"ltr\">x = 0</span> או <span class=\"math\" dir=\"ltr\">x − 5 = 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x = 5</span>."], "id": "factor-1"}, {"level": 1, "type": "input", "answer": [-3, 3], "prompt": "פתרו את המשוואה:", "math": "x² − 9 = 0", "hint": "זה הפרש ריבועים: x² − 3².", "steps": ["מפרקים כהפרש ריבועים: <span class=\"math\" dir=\"ltr\">(x − 3)(x + 3) = 0</span>.", "משווים כל גורם לאפס: <span class=\"math\" dir=\"ltr\">x = 3</span> או <span class=\"math\" dir=\"ltr\">x = −3</span>.", "שימו לב: לשתי התשובות אותו ריבוע, 9."], "id": "factor-2"}, {"level": 1, "type": "input", "answer": [-4, -3], "prompt": "פתרו את המשוואה:", "math": "x² + 7x + 12 = 0", "hint": "חפשו שני מספרים שמכפלתם 12 וסכומם 7.", "steps": ["המספרים הם 3 ו־4, כי <span class=\"math\" dir=\"ltr\">3 · 4 = 12</span> ו־<span class=\"math\" dir=\"ltr\">3 + 4 = 7</span>.", "הפירוק: <span class=\"math\" dir=\"ltr\">(x + 3)(x + 4) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = −3</span> או <span class=\"math\" dir=\"ltr\">x = −4</span>."], "id": "factor-3"}, {"level": 1, "type": "input", "answer": [2, 4], "prompt": "פתרו את המשוואה:", "math": "x² − 6x + 8 = 0", "hint": "חפשו שני מספרים שמכפלתם 8 וסכומם −6.", "steps": ["המספרים הם <span class=\"math\" dir=\"ltr\">−2</span> ו־<span class=\"math\" dir=\"ltr\">−4</span>.", "הפירוק: <span class=\"math\" dir=\"ltr\">(x − 2)(x − 4) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 2</span> או <span class=\"math\" dir=\"ltr\">x = 4</span>."], "id": "factor-4"}, {"level": 2, "type": "input", "answer": [0, 4], "prompt": "פתרו את המשוואה:", "math": "2x² − 8x = 0", "hint": "הגורם המשותף הוא 2x.", "steps": ["מוציאים <span class=\"math\" dir=\"ltr\">2x</span> כגורם משותף: <span class=\"math\" dir=\"ltr\">2x(x − 4) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">2x = 0</span> או <span class=\"math\" dir=\"ltr\">x − 4 = 0</span>.", "הפתרונות: <span class=\"math\" dir=\"ltr\">x = 0</span> או <span class=\"math\" dir=\"ltr\">x = 4</span>."], "id": "factor-5"}, {"level": 2, "type": "input", "answer": [5], "prompt": "פתרו את המשוואה:", "math": "x² − 10x + 25 = 0", "hint": "זה ריבוע שלם: (x − 5)².", "steps": ["מזהים ריבוע שלם: <span class=\"math\" dir=\"ltr\">(x − 5)² = 0</span>.", "ריבוע שווה לאפס רק כשהבסיס שווה לאפס: <span class=\"math\" dir=\"ltr\">x − 5 = 0</span>.", "יש פתרון יחיד: <span class=\"math\" dir=\"ltr\">x = 5</span>."], "id": "factor-6"}, {"level": 2, "type": "input", "answer": [-5, 4], "prompt": "פתרו את המשוואה:", "math": "x² + x − 20 = 0", "hint": "חפשו שני מספרים שמכפלתם −20 וסכומם 1.", "steps": ["המספרים הם 5 ו־<span class=\"math\" dir=\"ltr\">−4</span>, כי המכפלה <span class=\"math\" dir=\"ltr\">−20</span> והסכום 1.", "הפירוק: <span class=\"math\" dir=\"ltr\">(x + 5)(x − 4) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = −5</span> או <span class=\"math\" dir=\"ltr\">x = 4</span>."], "id": "factor-7"}, {"level": 2, "type": "input", "answer": [-3, 3], "prompt": "פתרו את המשוואה:", "math": "3x² − 27 = 0", "hint": "קודם הוציאו 3 כגורם משותף, ואז הפרש ריבועים.", "steps": ["מוציאים 3: <span class=\"math\" dir=\"ltr\">3(x² − 9) = 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x² − 9 = 0</span>.", "מפרקים: <span class=\"math\" dir=\"ltr\">(x − 3)(x + 3) = 0</span>.", "הפתרונות: <span class=\"math\" dir=\"ltr\">x = 3</span> או <span class=\"math\" dir=\"ltr\">x = −3</span>."], "id": "factor-8"}, {"level": 3, "type": "input", "answer": [0, 7], "prompt": "פתרו את המשוואה:", "math": "x² = 7x", "hint": "אל תחלקו ב־x! העבירו הכול לאגף אחד.", "steps": ["מעבירים אגף: <span class=\"math\" dir=\"ltr\">x² − 7x = 0</span>.", "מוציאים גורם משותף: <span class=\"math\" dir=\"ltr\">x(x − 7) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 0</span> או <span class=\"math\" dir=\"ltr\">x = 7</span>. חילוק ב־x היה מוחק את הפתרון 0!"], "id": "factor-9"}, {"level": 3, "type": "input", "answer": [-3, 0.5], "prompt": "פתרו את המשוואה:", "math": "2x² + 5x − 3 = 0", "hint": "פרקו בקיבוץ: 2x² + 6x − x − 3.", "steps": ["מפצלים את <span class=\"math\" dir=\"ltr\">5x</span> ל־<span class=\"math\" dir=\"ltr\">6x − x</span> ומקבצים: <span class=\"math\" dir=\"ltr\">2x(x + 3) − 1(x + 3) = 0</span>.", "הפירוק: <span class=\"math\" dir=\"ltr\">(2x − 1)(x + 3) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 0.5</span> או <span class=\"math\" dir=\"ltr\">x = −3</span>."], "id": "factor-10"}, {"level": 3, "type": "input", "answer": [-2.5, 2.5], "prompt": "פתרו את המשוואה:", "math": "4x² − 25 = 0", "hint": "זה הפרש ריבועים: (2x)² − 5².", "steps": ["מפרקים: <span class=\"math\" dir=\"ltr\">(2x − 5)(2x + 5) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">2x = 5</span> או <span class=\"math\" dir=\"ltr\">2x = −5</span>.", "הפתרונות: <span class=\"math\" dir=\"ltr\">x = 2.5</span> או <span class=\"math\" dir=\"ltr\">x = −2.5</span> (כלומר <span class=\"math\" dir=\"ltr\">±5/2</span>)."], "id": "factor-11"}, {"level": 3, "type": "input", "answer": [0.3333333333333333, 1.5], "prompt": "פתרו את המשוואה:", "math": "6x² − 11x + 3 = 0", "hint": "נסו פירוק מהצורה (3x − 1)(2x − 3) ובדקו בפתיחת סוגריים.", "steps": ["מפרקים בקיבוץ: <span class=\"math\" dir=\"ltr\">6x² − 9x − 2x + 3 = 3x(2x − 3) − 1(2x − 3)</span>.", "הפירוק: <span class=\"math\" dir=\"ltr\">(3x − 1)(2x − 3) = 0</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 1/3</span> או <span class=\"math\" dir=\"ltr\">x = 3/2</span>."], "id": "factor-12"}]}, {"id": "simplify", "icon": "✂️", "name": "צמצום שברים אלגבריים", "desc": "מפרקים לגורמים, מצמצמים, ולא שוכחים תחום הגדרה", "theory": {"rules": ["<b>מצמצמים רק גורמים, לא מחוברים!</b> אסור לצמצם את x בביטוי <span class=\"math\" dir=\"ltr\">(x + 3)/x</span>, כי x שם הוא מחובר, לא גורם.", "לכן הצעד הראשון תמיד: <b>לפרק את המונה והמכנה לגורמים</b>, ורק אז לצמצם גורם משותף.", "<b>תחום הגדרה:</b> השבר המקורי לא מוגדר כשהמכנה שווה לאפס. הערכים האסורים נשארים אסורים גם אחרי הצמצום, גם אם הגורם נעלם.", "כלים לפירוק: גורם משותף, הפרש ריבועים <span class=\"math\" dir=\"ltr\">a² − b² = (a−b)(a+b)</span>, ריבוע שלם וטרינום."], "method": ["רושמים תחום הגדרה: המכנה המקורי שונה מאפס.", "מפרקים את המונה לגורמים.", "מפרקים את המכנה לגורמים.", "מצמצמים גורמים משותפים (חלוקה של מונה ומכנה באותו גורם שונה מאפס).", "כותבים את התוצאה יחד עם תחום ההגדרה המקורי."], "example": {"q": "צמצמו ורשמו תחום הגדרה: <span class=\"frac\"><span>x² − 25</span><span>x + 5</span></span>", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x + 5 ≠ 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x ≠ −5</span>.", "המונה הוא הפרש ריבועים: <span class=\"math\" dir=\"ltr\">x² − 25 = (x − 5)(x + 5)</span>.", "מצמצמים את הגורם המשותף <span class=\"math\" dir=\"ltr\">(x + 5)</span> — מותר, כי בתחום ההגדרה הוא שונה מאפס.", "התוצאה: <span class=\"math\" dir=\"ltr\">x − 5</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ −5</span>."]}, "trap": "הטעות הכי נפוצה: לצמצם מחוברים. ב־<span class=\"frac\"><span>x + 4</span><span>4</span></span> אי אפשר לצמצם את ה־4, כי במונה הוא מחובר. צמצום הוא חלוקה של כל המונה וכל המכנה באותו גורם."}, "questions": [{"level": 1, "type": "expr", "target": "x+3", "forbidden": [3], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>x² − 9</span><span>x − 3</span></span>", "hint": "המונה הוא הפרש ריבועים.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x − 3 ≠ 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x ≠ 3</span>.", "מפרקים את המונה: <span class=\"math\" dir=\"ltr\">x² − 9 = (x − 3)(x + 3)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x − 3)</span> ומקבלים <span class=\"math\" dir=\"ltr\">x + 3</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ 3</span>."], "id": "simplify-1"}, {"level": 1, "type": "expr", "target": "2x", "forbidden": [0], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>6x²</span><span>3x</span></span>", "hint": "הגורם המשותף למונה ולמכנה הוא 3x.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">3x ≠ 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x ≠ 0</span>.", "מחלקים מונה ומכנה ב־<span class=\"math\" dir=\"ltr\">3x</span>: <span class=\"math\" dir=\"ltr\">6x² : 3x = 2x</span>.", "התוצאה: <span class=\"math\" dir=\"ltr\">2x</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ 0</span>."], "id": "simplify-2"}, {"level": 1, "type": "expr", "target": "x", "forbidden": [-5], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>x² + 5x</span><span>x + 5</span></span>", "hint": "הוציאו x כגורם משותף במונה.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ −5</span>.", "מוציאים x במונה: <span class=\"math\" dir=\"ltr\">x² + 5x = x(x + 5)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x + 5)</span> ומקבלים <span class=\"math\" dir=\"ltr\">x</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ −5</span>."], "id": "simplify-3"}, {"level": 1, "type": "expr", "target": "2", "forbidden": [4], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>2x − 8</span><span>x − 4</span></span>", "hint": "הוציאו 2 כגורם משותף במונה.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 4</span>.", "מוציאים 2 במונה: <span class=\"math\" dir=\"ltr\">2x − 8 = 2(x − 4)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x − 4)</span> ומקבלים 2, עם <span class=\"math\" dir=\"ltr\">x ≠ 4</span>."], "id": "simplify-4"}, {"level": 2, "type": "expr", "target": "(x-4)/x", "forbidden": [0, -4], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>x² − 16</span><span>x² + 4x</span></span>", "hint": "פרקו גם את המונה (הפרש ריבועים) וגם את המכנה (גורם משותף).", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x² + 4x = x(x + 4) ≠ 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x ≠ 0</span> ו־<span class=\"math\" dir=\"ltr\">x ≠ −4</span>.", "מונה: <span class=\"math\" dir=\"ltr\">(x − 4)(x + 4)</span>. מכנה: <span class=\"math\" dir=\"ltr\">x(x + 4)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x + 4)</span> ומקבלים <span class=\"frac\"><span>x − 4</span><span>x</span></span>, עם שני האיסורים."], "id": "simplify-5"}, {"level": 2, "type": "expr", "target": "x+3", "forbidden": [-3], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>x² + 6x + 9</span><span>x + 3</span></span>", "hint": "המונה הוא ריבוע שלם.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ −3</span>.", "המונה: <span class=\"math\" dir=\"ltr\">x² + 6x + 9 = (x + 3)²</span>.", "מצמצמים גורם אחד של <span class=\"math\" dir=\"ltr\">(x + 3)</span> ומקבלים <span class=\"math\" dir=\"ltr\">x + 3</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ −3</span>."], "id": "simplify-6"}, {"level": 2, "type": "expr", "target": "3x+6", "forbidden": [2], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>3x² − 12</span><span>x − 2</span></span>", "hint": "הוציאו 3 במונה, ואז הפרש ריבועים.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 2</span>.", "מונה: <span class=\"math\" dir=\"ltr\">3(x² − 4) = 3(x − 2)(x + 2)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x − 2)</span> ומקבלים <span class=\"math\" dir=\"ltr\">3(x + 2) = 3x + 6</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ 2</span>."], "id": "simplify-7"}, {"level": 2, "type": "expr", "target": "(x+2)/x", "forbidden": [0, 2], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>x² − 4</span><span>x² − 2x</span></span>", "hint": "מונה — הפרש ריבועים. מכנה — גורם משותף x.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x² − 2x = x(x − 2) ≠ 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x ≠ 0</span> ו־<span class=\"math\" dir=\"ltr\">x ≠ 2</span>.", "מונה: <span class=\"math\" dir=\"ltr\">(x − 2)(x + 2)</span>. מכנה: <span class=\"math\" dir=\"ltr\">x(x − 2)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x − 2)</span> ומקבלים <span class=\"frac\"><span>x + 2</span><span>x</span></span>, עם שני האיסורים."], "id": "simplify-8"}, {"level": 3, "type": "expr", "target": "(x+3)/2", "forbidden": [0], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>2x² + 6x</span><span>4x</span></span>", "hint": "הגורם המשותף הוא 2x.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 0</span>.", "מונה: <span class=\"math\" dir=\"ltr\">2x(x + 3)</span>. מכנה: <span class=\"math\" dir=\"ltr\">4x = 2x · 2</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">2x</span> ומקבלים <span class=\"frac\"><span>x + 3</span><span>2</span></span>, עם <span class=\"math\" dir=\"ltr\">x ≠ 0</span>."], "id": "simplify-9"}, {"level": 3, "type": "expr", "target": "x-4", "forbidden": [3], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>x² − 7x + 12</span><span>x − 3</span></span>", "hint": "פרקו את הטרינום במונה: שני מספרים שמכפלתם 12 וסכומם −7.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 3</span>.", "המספרים הם <span class=\"math\" dir=\"ltr\">−3</span> ו־<span class=\"math\" dir=\"ltr\">−4</span>, אז המונה הוא <span class=\"math\" dir=\"ltr\">(x − 3)(x − 4)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x − 3)</span> ומקבלים <span class=\"math\" dir=\"ltr\">x − 4</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ 3</span>."], "id": "simplify-10"}, {"level": 3, "type": "expr", "target": "(x+4)/(x+2)", "forbidden": [2, -2], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>x² + 2x − 8</span><span>x² − 4</span></span>", "hint": "פרקו את הטרינום במונה ואת הפרש הריבועים במכנה.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x² − 4 ≠ 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x ≠ 2</span> ו־<span class=\"math\" dir=\"ltr\">x ≠ −2</span>.", "מונה: <span class=\"math\" dir=\"ltr\">(x + 4)(x − 2)</span>. מכנה: <span class=\"math\" dir=\"ltr\">(x − 2)(x + 2)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(x − 2)</span> ומקבלים <span class=\"frac\"><span>x + 4</span><span>x + 2</span></span>, עם שני האיסורים."], "id": "simplify-11"}, {"level": 3, "type": "expr", "target": "2x-1", "forbidden": [-0.5], "prompt": "צמצמו את השבר ורשמו את הערכים האסורים:", "math": "<span class=\"frac\"><span>4x² − 1</span><span>2x + 1</span></span>", "hint": "המונה הוא הפרש ריבועים: (2x)² − 1².", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">2x + 1 ≠ 0</span>, כלומר <span class=\"math\" dir=\"ltr\">x ≠ −0.5</span>.", "מונה: <span class=\"math\" dir=\"ltr\">(2x − 1)(2x + 1)</span>.", "מצמצמים את <span class=\"math\" dir=\"ltr\">(2x + 1)</span> ומקבלים <span class=\"math\" dir=\"ltr\">2x − 1</span>, עם <span class=\"math\" dir=\"ltr\">x ≠ −0.5</span>."], "id": "simplify-12"}]}, {"id": "eqfrac", "icon": "⚖️", "name": "פתרון משוואות עם שבר אלגברי", "desc": "מכנה משותף, כפל באלכסון ובדיקת פתרונות זרים", "theory": {"rules": ["<b>קודם תחום הגדרה:</b> כל מכנה במשוואה חייב להיות שונה מאפס. רושמים את הערכים האסורים לפני שמתחילים.", "<b>כופלים במכנה המשותף:</b> כפל של שני האגפים באותו מספר שונה מאפס לא משנה את הפתרונות — ובתחום ההגדרה המכנה המשותף אכן שונה מאפס.", "אפשר גם <b>לכפול באלכסון</b> כשיש שבר אחד בכל אגף.", "<b>פתרון זר:</b> פתרון שמתקבל מהמשוואה בלי שברים אבל מאפס מכנה מקורי — חייבים לפסול אותו. לפעמים לא נשאר אף פתרון."], "method": ["רושמים תחום הגדרה מכל המכנים.", "כופלים את כל האיברים במכנה המשותף (גם איברים בלי שבר!).", "פותרים את המשוואה שהתקבלה (ליניארית או ריבועית בפירוק).", "בודקים כל פתרון מול תחום ההגדרה ופוסלים פתרונות זרים."], "example": {"q": "פתרו: <span class=\"frac\"><span>x + 1</span><span>x − 2</span></span> = 3", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 2</span>.", "כופלים את שני האגפים ב־<span class=\"math\" dir=\"ltr\">(x − 2)</span> (שונה מאפס בתחום ההגדרה): <span class=\"math\" dir=\"ltr\">x + 1 = 3(x − 2)</span>.", "פותרים: <span class=\"math\" dir=\"ltr\">x + 1 = 3x − 6</span>, כלומר <span class=\"math\" dir=\"ltr\">7 = 2x</span>, אז <span class=\"math\" dir=\"ltr\">x = 3.5</span>.", "בודקים: <span class=\"math\" dir=\"ltr\">3.5 ≠ 2</span>, אז הפתרון תקף."]}, "trap": "הטעות הכי נפוצה: לשכוח לכפול איבר בלי שבר במכנה המשותף, או לשכוח לבדוק פתרון זר בסוף. הבדיקה מול תחום ההגדרה היא חלק מהפתרון, לא תוספת."}, "questions": [{"level": 1, "type": "input", "answer": [2], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>6</span><span>x</span></span> = 3", "hint": "כפלו את שני האגפים ב־x.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 0</span>.", "כופלים ב־x: <span class=\"math\" dir=\"ltr\">6 = 3x</span>.", "מחלקים ב־3: <span class=\"math\" dir=\"ltr\">x = 2</span>. תקף בתחום ההגדרה."], "id": "eqfrac-1"}, {"level": 1, "type": "input", "answer": [2], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>12</span><span>x + 1</span></span> = 4", "hint": "כפלו את שני האגפים ב־(x + 1).", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ −1</span>.", "כופלים ב־<span class=\"math\" dir=\"ltr\">(x + 1)</span>: <span class=\"math\" dir=\"ltr\">12 = 4(x + 1) = 4x + 4</span>.", "לכן <span class=\"math\" dir=\"ltr\">8 = 4x</span> ו־<span class=\"math\" dir=\"ltr\">x = 2</span>. תקף."], "id": "eqfrac-2"}, {"level": 1, "type": "input", "answer": [3], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x</span><span>x − 2</span></span> = 3", "hint": "כפלו את שני האגפים ב־(x − 2).", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 2</span>.", "כופלים: <span class=\"math\" dir=\"ltr\">x = 3(x − 2) = 3x − 6</span>.", "מעבירים אגפים: <span class=\"math\" dir=\"ltr\">6 = 2x</span>, אז <span class=\"math\" dir=\"ltr\">x = 3</span>. תקף."], "id": "eqfrac-3"}, {"level": 1, "type": "input", "answer": [4], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x + 2</span><span>x − 1</span></span> = 2", "hint": "כפלו את שני האגפים ב־(x − 1).", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 1</span>.", "כופלים: <span class=\"math\" dir=\"ltr\">x + 2 = 2(x − 1) = 2x − 2</span>.", "לכן <span class=\"math\" dir=\"ltr\">4 = x</span>. תקף בתחום ההגדרה."], "id": "eqfrac-4"}, {"level": 2, "type": "input", "answer": [3], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x² − 4</span><span>x − 2</span></span> = 5", "hint": "אפשר קודם לצמצם את השבר (אחרי פירוק המונה), אבל לא לשכוח תחום הגדרה.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 2</span>.", "מפרקים ומצמצמים: <span class=\"frac\"><span>(x − 2)(x + 2)</span><span>x − 2</span></span> = <span class=\"math\" dir=\"ltr\">x + 2</span>.", "פותרים <span class=\"math\" dir=\"ltr\">x + 2 = 5</span> ומקבלים <span class=\"math\" dir=\"ltr\">x = 3</span>. תקף, כי <span class=\"math\" dir=\"ltr\">3 ≠ 2</span>."], "id": "eqfrac-5"}, {"level": 2, "type": "input", "answer": "none", "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x</span><span>x − 3</span></span> = <span class=\"frac\"><span>3</span><span>x − 3</span></span>", "hint": "כפלו ב־(x − 3), פתרו — ואז בדקו מול תחום ההגדרה.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 3</span>.", "כופלים ב־<span class=\"math\" dir=\"ltr\">(x − 3)</span> ומקבלים <span class=\"math\" dir=\"ltr\">x = 3</span>.", "אבל <span class=\"math\" dir=\"ltr\">x = 3</span> אסור בתחום ההגדרה — זה פתרון זר. לכן <b>אין פתרון</b>."], "id": "eqfrac-6"}, {"level": 2, "type": "input", "answer": [3], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>2</span><span>x + 1</span></span> = <span class=\"frac\"><span>1</span><span>x − 1</span></span>", "hint": "כפלו באלכסון.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ −1</span> ו־<span class=\"math\" dir=\"ltr\">x ≠ 1</span>.", "כפל באלכסון: <span class=\"math\" dir=\"ltr\">2(x − 1) = x + 1</span>, כלומר <span class=\"math\" dir=\"ltr\">2x − 2 = x + 1</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 3</span>. תקף בתחום ההגדרה."], "id": "eqfrac-7"}, {"level": 2, "type": "input", "answer": [-1, 4], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x² − 4</span><span>x</span></span> = 3", "hint": "כפלו ב־x ותקבלו משוואה ריבועית לפירוק.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 0</span>.", "כופלים ב־x: <span class=\"math\" dir=\"ltr\">x² − 4 = 3x</span>, כלומר <span class=\"math\" dir=\"ltr\">x² − 3x − 4 = 0</span>.", "מפרקים: <span class=\"math\" dir=\"ltr\">(x − 4)(x + 1) = 0</span>, אז <span class=\"math\" dir=\"ltr\">x = 4</span> או <span class=\"math\" dir=\"ltr\">x = −1</span>. שניהם תקפים."], "id": "eqfrac-8"}, {"level": 3, "type": "input", "answer": [-1], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x²</span><span>x − 1</span></span> = <span class=\"frac\"><span>1</span><span>x − 1</span></span>", "hint": "כפלו ב־(x − 1), פרקו — ובדקו כל פתרון מול תחום ההגדרה.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 1</span>.", "כופלים: <span class=\"math\" dir=\"ltr\">x² = 1</span>, כלומר <span class=\"math\" dir=\"ltr\">x² − 1 = 0</span> ו־<span class=\"math\" dir=\"ltr\">(x − 1)(x + 1) = 0</span>.", "המועמדים: <span class=\"math\" dir=\"ltr\">x = 1</span> או <span class=\"math\" dir=\"ltr\">x = −1</span>. את 1 פוסלים (פתרון זר), נשאר <span class=\"math\" dir=\"ltr\">x = −1</span>."], "id": "eqfrac-9"}, {"level": 3, "type": "input", "answer": "none", "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>1</span><span>x − 2</span></span> + <span class=\"frac\"><span>1</span><span>x + 2</span></span> = <span class=\"frac\"><span>4</span><span>x² − 4</span></span>", "hint": "המכנה המשותף הוא (x + 2)(x − 2). כפלו בו את כל האיברים.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 2</span> ו־<span class=\"math\" dir=\"ltr\">x ≠ −2</span>.", "כופלים ב־<span class=\"math\" dir=\"ltr\">(x² − 4)</span>: <span class=\"math\" dir=\"ltr\">(x + 2) + (x − 2) = 4</span>, כלומר <span class=\"math\" dir=\"ltr\">2x = 4</span>.", "המועמד <span class=\"math\" dir=\"ltr\">x = 2</span> אסור בתחום ההגדרה — פתרון זר. לכן <b>אין פתרון</b>."], "id": "eqfrac-10"}, {"level": 3, "type": "input", "answer": [6], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x + 3</span><span>x − 3</span></span> = 3", "hint": "כפלו את שני האגפים ב־(x − 3) ופתחו סוגריים בזהירות.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 3</span>.", "כופלים: <span class=\"math\" dir=\"ltr\">x + 3 = 3(x − 3) = 3x − 9</span>.", "מעבירים אגפים: <span class=\"math\" dir=\"ltr\">12 = 2x</span>, אז <span class=\"math\" dir=\"ltr\">x = 6</span>. תקף."], "id": "eqfrac-11"}, {"level": 3, "type": "input", "answer": [3], "prompt": "פתרו את המשוואה:", "math": "<span class=\"frac\"><span>x² − 5x + 6</span><span>x − 2</span></span> = 0", "hint": "שבר שווה לאפס כשהמונה שווה לאפס והמכנה שונה מאפס.", "steps": ["תחום הגדרה: <span class=\"math\" dir=\"ltr\">x ≠ 2</span>.", "שבר שווה לאפס רק כשהמונה מתאפס: <span class=\"math\" dir=\"ltr\">x² − 5x + 6 = 0</span>, כלומר <span class=\"math\" dir=\"ltr\">(x − 2)(x − 3) = 0</span>.", "המועמדים 2 ו־3. את 2 פוסלים, נשאר <span class=\"math\" dir=\"ltr\">x = 3</span>."], "id": "eqfrac-12"}]}, {"id": "iso", "icon": "🔺", "name": "משולש שווה שוקיים", "desc": "זוויות בסיס, גובה שהוא גם תיכון וחוצה זווית", "theory": {"rules": ["במשולש שווה שוקיים <b>השוקיים שוות</b> וגם <b>זוויות הבסיס שוות</b> זו לזו.", "<b>הגובה לבסיס</b> במשולש שווה שוקיים הוא גם <b>תיכון</b> (חוצה את הבסיס) וגם <b>חוצה זווית הראש</b> — שלושה תפקידים בקו אחד.", "סכום הזוויות במשולש הוא תמיד <span class=\"math\" dir=\"ltr\">180°</span>.", "הזווית החיצונית במשולש שווה לסכום שתי הזוויות הפנימיות שאינן צמודות לה."], "method": ["מזהים מהן השוקיים ומהו הבסיס.", "מסמנים את זוויות הבסיס כשוות.", "כותבים משוואה מסכום הזוויות (180°) או מהיקף.", "אם יש גובה לבסיס — משתמשים בכך שהוא חוצה את הבסיס, ולפעמים במשפט פיתגורס."], "example": {"q": "במשולש שווה שוקיים זווית הראש היא <span class=\"math\" dir=\"ltr\">50°</span>. מצאו את זוויות הבסיס.", "steps": ["זוויות הבסיס שוות זו לזו; נסמן כל אחת ב־x.", "סכום הזוויות: <span class=\"math\" dir=\"ltr\">50° + x + x = 180°</span>.", "לכן <span class=\"math\" dir=\"ltr\">2x = 130°</span> ו־<span class=\"math\" dir=\"ltr\">x = 65°</span>.", "כל זווית בסיס היא <span class=\"math\" dir=\"ltr\">65°</span>."]}, "trap": "לא לבלבל: זוויות הבסיס שוות, אבל זווית הראש בדרך כלל שונה מהן. לפני שמחשבים, בודקים איזו זווית היא הראש ואילו הן הבסיס."}, "questions": [{"level": 1, "type": "choice", "options": ["70°", "65°", "80°", "40°"], "correct": "70°", "diagram": {"kind": "tri", "top": "40°", "left": "?", "right": "?"}, "prompt": "במשולש שווה שוקיים זווית הראש היא 40°. מהי כל זווית בסיס?", "hint": "זוויות הבסיס שוות, וסכום הזוויות במשולש הוא 180°.", "steps": ["נשאר לזוויות הבסיס: <span class=\"math\" dir=\"ltr\">180° − 40° = 140°</span>.", "הן שוות, אז כל אחת <span class=\"math\" dir=\"ltr\">140° : 2 = 70°</span>."], "id": "iso-1"}, {"level": 1, "type": "choice", "options": ["70°", "55°", "110°", "125°"], "correct": "70°", "diagram": {"kind": "tri", "top": "?", "left": "55°", "right": "55°"}, "prompt": "במשולש שווה שוקיים כל זווית בסיס היא 55°. מהי זווית הראש?", "hint": "חסרו את שתי זוויות הבסיס מ־180°.", "steps": ["שתי זוויות הבסיס: <span class=\"math\" dir=\"ltr\">55° + 55° = 110°</span>.", "זווית הראש: <span class=\"math\" dir=\"ltr\">180° − 110° = 70°</span>."], "id": "iso-2"}, {"level": 1, "type": "choice", "options": ["65°", "50°", "115°", "25°"], "correct": "65°", "diagram": {"kind": "tri", "top": "A", "left": "B = 65°", "right": "C = ?"}, "prompt": "במשולש ABC מתקיים AB = AC וזווית B היא 65°. מהי זווית C?", "hint": "AB ו־AC הן השוקיים, אז BC הוא הבסיס וזוויות B ו־C הן זוויות הבסיס.", "steps": ["כשהשוקיים שוות, זוויות הבסיס שוות.", "לכן זווית C שווה לזווית B, כלומר <span class=\"math\" dir=\"ltr\">65°</span>."], "id": "iso-3"}, {"level": 1, "type": "choice", "options": ["45°", "90°", "60°", "30°"], "correct": "45°", "diagram": {"kind": "tri", "top": "90°", "left": "?", "right": "?"}, "prompt": "במשולש שווה שוקיים וישר זווית, מהי כל זווית בסיס?", "hint": "זווית הראש היא 90°, וזוויות הבסיס שוות.", "steps": ["נשאר: <span class=\"math\" dir=\"ltr\">180° − 90° = 90°</span> לשתי זוויות בסיס שוות.", "כל אחת: <span class=\"math\" dir=\"ltr\">90° : 2 = 45°</span>."], "id": "iso-4"}, {"level": 2, "type": "choice", "options": ["36°", "45°", "30°", "60°"], "correct": "36°", "diagram": {"kind": "tri", "top": "3x", "left": "x", "right": "x"}, "prompt": "במשולש שווה שוקיים זווית הראש גדולה פי 3 מכל זווית בסיס. מהי זווית הבסיס?", "hint": "סמנו זווית בסיס ב־x וכתבו משוואה מסכום הזוויות.", "steps": ["המשוואה: <span class=\"math\" dir=\"ltr\">x + x + 3x = 180°</span>, כלומר <span class=\"math\" dir=\"ltr\">5x = 180°</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 36°</span> — זו זווית הבסיס. זווית הראש היא <span class=\"math\" dir=\"ltr\">108°</span>."], "id": "iso-5"}, {"level": 2, "type": "choice", "options": ["13", "12", "17", "10"], "correct": "13", "diagram": {"kind": "tri", "top": "A", "left": "B", "right": "C", "alt": "12", "half": "5"}, "prompt": "במשולש שווה שוקיים הגובה לבסיס הוא 12 וחצי הבסיס הוא 5. מהו אורך השוק?", "hint": "הגובה לבסיס יוצר משולש ישר זווית עם חצי הבסיס והשוק. השתמשו בפיתגורס.", "steps": ["השוק היא היתר במשולש ישר זווית עם ניצבים 12 ו־5.", "לפי פיתגורס: <span class=\"math\" dir=\"ltr\">שוק² = 12² + 5² = 144 + 25 = 169</span>.", "לכן השוק היא <span class=\"math\" dir=\"ltr\">13</span>."], "id": "iso-6"}, {"level": 2, "type": "choice", "options": ["8", "9", "19", "11"], "correct": "8", "diagram": {"kind": "tri", "top": "A", "left": "B", "right": "C"}, "prompt": "היקף משולש שווה שוקיים הוא 30 וכל שוק היא 11. מהו אורך הבסיס?", "hint": "ההיקף הוא סכום שתי השוקיים והבסיס.", "steps": ["שתי השוקיים: <span class=\"math\" dir=\"ltr\">11 + 11 = 22</span>.", "הבסיס: <span class=\"math\" dir=\"ltr\">30 − 22 = 8</span>."], "id": "iso-7"}, {"level": 2, "type": "choice", "options": ["55°", "110°", "70°", "35°"], "correct": "55°", "diagram": {"kind": "tri", "top": "A", "left": "?", "right": "?", "ext": "110°"}, "prompt": "במשולש שווה שוקיים הזווית החיצונית הצמודה לזווית הראש היא 110°. מהי כל זווית בסיס?", "hint": "הזווית החיצונית שווה לסכום שתי זוויות הבסיס.", "steps": ["הזווית החיצונית ליד הראש שווה לסכום זוויות הבסיס: <span class=\"math\" dir=\"ltr\">110°</span>.", "הן שוות, אז כל אחת <span class=\"math\" dir=\"ltr\">110° : 2 = 55°</span>."], "id": "iso-8"}, {"level": 3, "type": "choice", "options": ["36°", "72°", "45°", "90°"], "correct": "36°", "diagram": {"kind": "tri", "top": "x", "left": "2x", "right": "2x"}, "prompt": "במשולש שווה שוקיים כל זווית בסיס גדולה פי 2 מזווית הראש. מהי זווית הראש?", "hint": "סמנו את זווית הראש ב־x וכתבו משוואה.", "steps": ["המשוואה: <span class=\"math\" dir=\"ltr\">x + 2x + 2x = 180°</span>, כלומר <span class=\"math\" dir=\"ltr\">5x = 180°</span>.", "לכן זווית הראש היא <span class=\"math\" dir=\"ltr\">x = 36°</span>, וכל זווית בסיס <span class=\"math\" dir=\"ltr\">72°</span>."], "id": "iso-9"}, {"level": 3, "type": "choice", "options": ["הוא גם תיכון וגם חוצה זווית הראש", "הוא רק גובה, בלי תפקידים נוספים", "הוא חוצה את השוקיים", "הוא מקביל לבסיס"], "correct": "הוא גם תיכון וגם חוצה זווית הראש", "diagram": {"kind": "tri", "top": "A", "left": "B", "right": "C", "alt": ""}, "prompt": "מה נכון על הגובה לבסיס במשולש שווה שוקיים?", "hint": "זה המשפט המיוחד של משולש שווה שוקיים — שלושה תפקידים בקו אחד.", "steps": ["במשולש שווה שוקיים הגובה לבסיס הוא גם תיכון לבסיס וגם חוצה זווית הראש.", "לכן הוא מחלק את המשולש לשני משולשים חופפים."], "id": "iso-10"}, {"level": 3, "type": "choice", "options": ["12", "6", "3", "18"], "correct": "12", "diagram": {"kind": "tri", "top": "A", "left": "B", "right": "C", "alt": "", "half": "6"}, "prompt": "במשולש שווה שוקיים ABC, הקטע AD הוא תיכון לבסיס BC ומתקיים BD = 6. מהו אורך BC?", "hint": "תיכון חוצה את הבסיס לשני חלקים שווים.", "steps": ["התיכון חוצה את הבסיס: <span class=\"math\" dir=\"ltr\">BD = DC = 6</span>.", "לכן <span class=\"math\" dir=\"ltr\">BC = 6 + 6 = 12</span>."], "id": "iso-11"}, {"level": 3, "type": "choice", "options": ["80°", "50°", "100°", "60°"], "correct": "80°", "diagram": {"kind": "tri", "top": "?", "left": "50°", "right": "50°"}, "prompt": "במשולש שווה שוקיים זווית הראש קטנה ב־20° מכפולת זווית בסיס, וזווית בסיס היא 50°. מהי זווית הראש? בדקו גם בסכום הזוויות.", "hint": "חשבו כפולת זווית הבסיס ופחות 20, ואז אמתו שסכום הזוויות 180°.", "steps": ["כפולת זווית הבסיס: <span class=\"math\" dir=\"ltr\">2 · 50° = 100°</span>. פחות 20: <span class=\"math\" dir=\"ltr\">80°</span>.", "בדיקה: <span class=\"math\" dir=\"ltr\">80° + 50° + 50° = 180°</span> ✓"], "id": "iso-12"}]}, {"id": "parallel", "icon": "🛤️", "name": "ישרים מקבילים", "desc": "זוויות מתאימות, מתחלפות וחד־צדדיות — וגם ההוכחה ההפוכה", "theory": {"rules": ["כשחותך עובר בין שני ישרים מקבילים: <b>זוויות מתאימות שוות</b> (באותו צד ובאותו מיקום).", "<b>זוויות מתחלפות שוות</b> (בין הישרים, מצדדים שונים של החותך).", "<b>זוויות חד־צדדיות משלימות ל־180°</b> (בין הישרים, באותו צד של החותך).", "<b>הכיוון ההפוך:</b> אם מתקיים אחד מהשוויונות האלה — הישרים מקבילים. כך מוכיחים מקבילות."], "method": ["מזהים את מיקום שתי הזוויות ביחס לחותך ולישרים.", "מחליטים: מתאימות או מתחלפות (שוות), או חד־צדדיות (סכום 180°).", "כותבים משוואה ופותרים.", "בהוכחת מקבילות מציינים את המשפט ההפוך המתאים."], "example": {"q": "שני ישרים מקבילים נחתכים על ידי חותך. זווית אחת היא <span class=\"math\" dir=\"ltr\">115°</span>. מהי הזווית המתחלפת לה ומהי החד־צדדית לה?", "steps": ["זוויות מתחלפות בין מקבילים שוות, אז המתחלפת היא <span class=\"math\" dir=\"ltr\">115°</span>.", "זוויות חד־צדדיות משלימות ל־<span class=\"math\" dir=\"ltr\">180°</span>, אז החד־צדדית היא <span class=\"math\" dir=\"ltr\">180° − 115° = 65°</span>."]}, "trap": "הבלבול הכי נפוץ: חד־צדדיות אינן שוות אלא משלימות ל־180°. לפני שכותבים משוואה, בודקים אם הזוויות באותו צד של החותך או בצדדים שונים."}, "questions": [{"level": 1, "type": "choice", "options": ["70°", "110°", "20°", "140°"], "correct": "70°", "diagram": {"kind": "par", "a": "70°", "b": "?", "rel": "corr"}, "prompt": "שני ישרים מקבילים נחתכים על ידי חותך. זווית אחת היא 70°. מהי הזווית המתאימה לה?", "hint": "זוויות מתאימות בין מקבילים שוות.", "steps": ["זוויות מתאימות נמצאות באותו מיקום יחסי, ובין מקבילים הן שוות.", "לכן הזווית המתאימה היא <span class=\"math\" dir=\"ltr\">70°</span>."], "id": "parallel-1"}, {"level": 1, "type": "choice", "options": ["115°", "65°", "90°", "25°"], "correct": "115°", "diagram": {"kind": "par", "a": "115°", "b": "?", "rel": "alt"}, "prompt": "שני ישרים מקבילים נחתכים על ידי חותך. זווית אחת היא 115°. מהי הזווית המתחלפת לה?", "hint": "זוויות מתחלפות בין מקבילים שוות.", "steps": ["זוויות מתחלפות נמצאות בין הישרים ומצדדים שונים של החותך.", "בין מקבילים הן שוות, אז התשובה <span class=\"math\" dir=\"ltr\">115°</span>."], "id": "parallel-2"}, {"level": 1, "type": "choice", "options": ["115°", "65°", "130°", "25°"], "correct": "115°", "diagram": {"kind": "par", "a": "65°", "b": "?", "rel": "same"}, "prompt": "שני ישרים מקבילים נחתכים על ידי חותך. זווית אחת היא 65°. מהי הזווית החד־צדדית לה?", "hint": "זוויות חד־צדדיות משלימות ל־180°.", "steps": ["חד־צדדיות נמצאות בין הישרים ובאותו צד של החותך, וסכומן <span class=\"math\" dir=\"ltr\">180°</span>.", "לכן הזווית היא <span class=\"math\" dir=\"ltr\">180° − 65° = 115°</span>."], "id": "parallel-3"}, {"level": 1, "type": "choice", "options": ["124°", "56°", "62°", "112°"], "correct": "124°", "diagram": {"kind": "par", "a": "124°", "b": "?", "rel": "corr"}, "prompt": "בשרטוט שני ישרים מקבילים וחותך. הזווית המסומנת למעלה היא 124°. מהי הזווית המתאימה לה למטה?", "hint": "מתאימות — שוות.", "steps": ["הזווית למטה נמצאת באותו מיקום יחסי כמו הזווית למעלה.", "בין מקבילים זוויות מתאימות שוות, אז היא <span class=\"math\" dir=\"ltr\">124°</span>."], "id": "parallel-4"}, {"level": 2, "type": "choice", "options": ["45°", "60°", "30°", "90°"], "correct": "45°", "diagram": {"kind": "par", "a": "x", "b": "3x", "rel": "same"}, "prompt": "שתי זוויות חד־צדדיות בין מקבילים הן x ו־3x. מהו x?", "hint": "סכום חד־צדדיות הוא 180°.", "steps": ["המשוואה: <span class=\"math\" dir=\"ltr\">x + 3x = 180°</span>, כלומר <span class=\"math\" dir=\"ltr\">4x = 180°</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 45°</span>."], "id": "parallel-5"}, {"level": 2, "type": "choice", "options": ["30", "60", "15", "45"], "correct": "30", "diagram": {"kind": "par", "a": "2x", "b": "x + 30°", "rel": "alt"}, "prompt": "שתי זוויות מתחלפות בין מקבילים הן 2x ו־x + 30°. מהו x?", "hint": "זוויות מתחלפות שוות זו לזו.", "steps": ["המשוואה: <span class=\"math\" dir=\"ltr\">2x = x + 30°</span>.", "מחסרים x משני האגפים: <span class=\"math\" dir=\"ltr\">x = 30</span>. כל זווית היא <span class=\"math\" dir=\"ltr\">60°</span>."], "id": "parallel-6"}, {"level": 2, "type": "choice", "options": ["130°", "50°", "80°", "100°"], "correct": "130°", "diagram": {"kind": "par", "a": "50°", "b": "?", "rel": "supp"}, "prompt": "בין שני מקבילים, זווית אחת היא 50°. מהי הזווית הצמודה לזווית המתאימה לה?", "hint": "המתאימה שווה ל־50°, וזוויות צמודות משלימות ל־180°.", "steps": ["הזווית המתאימה שווה ל־<span class=\"math\" dir=\"ltr\">50°</span>.", "הצמודה לה משלימה אותה ל־<span class=\"math\" dir=\"ltr\">180°</span>, אז היא <span class=\"math\" dir=\"ltr\">180° − 50° = 130°</span>."], "id": "parallel-7"}, {"level": 2, "type": "choice", "options": ["הישרים מקבילים", "הישרים נחתכים", "הישרים מאונכים", "אי אפשר לדעת"], "correct": "הישרים מקבילים", "diagram": {"kind": "par", "a": "80°", "b": "80°", "rel": "alt"}, "prompt": "חותך יוצר עם שני ישרים זוויות מתחלפות שוות, כל אחת 80°. מה אפשר להסיק?", "hint": "זה המשפט ההפוך: שוויון מתחלפות מוכיח מקבילות.", "steps": ["אם הזוויות המתחלפות שוות, הישרים מקבילים.", "לכן המסקנה: הישרים מקבילים."], "id": "parallel-8"}, {"level": 3, "type": "choice", "options": ["הישרים מקבילים", "הישרים מאונכים", "הזוויות שוות", "אי אפשר לדעת"], "correct": "הישרים מקבילים", "diagram": {"kind": "par", "a": "70°", "b": "110°", "rel": "same"}, "prompt": "חותך יוצר עם שני ישרים זוויות חד־צדדיות של 70° ו־110°. מה אפשר להסיק?", "hint": "בדקו את סכום הזוויות החד־צדדיות.", "steps": ["הסכום: <span class=\"math\" dir=\"ltr\">70° + 110° = 180°</span>.", "אם חד־צדדיות משלימות ל־<span class=\"math\" dir=\"ltr\">180°</span>, הישרים מקבילים."], "id": "parallel-9"}, {"level": 3, "type": "choice", "options": ["30", "20", "50", "10"], "correct": "30", "diagram": {"kind": "par", "a": "x + 20°", "b": "2x − 10°", "rel": "corr"}, "prompt": "שתי זוויות מתאימות בין מקבילים הן x + 20° ו־2x − 10°. מהו x?", "hint": "זוויות מתאימות שוות.", "steps": ["המשוואה: <span class=\"math\" dir=\"ltr\">x + 20° = 2x − 10°</span>.", "מעבירים אגפים: <span class=\"math\" dir=\"ltr\">30 = x</span>. כל זווית היא <span class=\"math\" dir=\"ltr\">50°</span>."], "id": "parallel-10"}, {"level": 3, "type": "choice", "options": ["40", "45", "35", "50"], "correct": "40", "diagram": {"kind": "par", "a": "3x", "b": "x + 20°", "rel": "same"}, "prompt": "שתי זוויות חד־צדדיות בין מקבילים הן 3x ו־x + 20°. מהו x?", "hint": "סכום חד־צדדיות הוא 180°.", "steps": ["המשוואה: <span class=\"math\" dir=\"ltr\">3x + x + 20° = 180°</span>, כלומר <span class=\"math\" dir=\"ltr\">4x = 160°</span>.", "לכן <span class=\"math\" dir=\"ltr\">x = 40</span>. הזוויות הן <span class=\"math\" dir=\"ltr\">120°</span> ו־<span class=\"math\" dir=\"ltr\">60°</span>."], "id": "parallel-11"}, {"level": 3, "type": "choice", "options": ["105°", "75°", "15°", "90°"], "correct": "105°", "diagram": {"kind": "par", "a": "75°", "b": "?", "rel": "supp"}, "prompt": "בין שני מקבילים זווית אחת היא 75°. מהי הזווית החד־צדדית לזווית המתחלפת לה?", "hint": "המתחלפת שווה ל־75°, והחד־צדדית לה משלימה ל־180°.", "steps": ["הזווית המתחלפת שווה ל־<span class=\"math\" dir=\"ltr\">75°</span>.", "החד־צדדית לה משלימה אותה: <span class=\"math\" dir=\"ltr\">180° − 75° = 105°</span>."], "id": "parallel-12"}]}];
+const LEVELS = {1:"קל",2:"בינוני",3:"מתקדם"};
+const $ = id => document.getElementById(id);
+const store = loadStore();
+function loadStore(){
+  try{ const s = JSON.parse(localStorage.getItem("mathFinalProgressV1")||"{}");
+    return {best:s.best||{},done:s.done||{},examBest:(s.examBest==null?null:s.examBest),mistakes:s.mistakes||[],answered:s.answered||0,correct:s.correct||0,theme:s.theme||null};
+  }catch(e){ return {best:{},done:{},examBest:null,mistakes:[],answered:0,correct:0,theme:null}; }
+}
+function saveStore(){ try{ localStorage.setItem("mathFinalProgressV1",JSON.stringify(store)); }catch(e){} }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function topicById(id){ return TOPICS.find(t=>t.id===id); }
+function questionById(id){ for(const t of TOPICS){ const q=t.questions.find(q=>q.id===id); if(q) return {topic:t,q:q}; } return null; }
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  const dark = store.theme ? store.theme==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", dark?"dark":"light");
+  $("btn-theme").textContent = dark ? "☀️ מצב בהיר" : "🌙 מצב כהה";
+}
+$("btn-theme").addEventListener("click",()=>{
+  const dark = document.documentElement.getAttribute("data-theme")==="dark";
+  store.theme = dark?"light":"dark"; saveStore(); applyTheme();
+});
+applyTheme();
+
+/* ---------- views ---------- */
+function showView(name){
+  ["home","theory","quiz","results"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==name));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>{ renderHome(); showView("home"); }));
+
+/* ---------- home ---------- */
+function renderHome(){
+  const doneCount = TOPICS.filter(t=>store.done[t.id]).length;
+  $("stat-done").textContent = doneCount+"/5";
+  $("stat-answered").textContent = store.answered;
+  $("stat-exam").textContent = store.examBest==null ? "—" : store.examBest+"%";
+  $("topic-grid").innerHTML = TOPICS.map(t=>{
+    const best = store.best[t.id];
+    const badge = store.done[t.id] ? "✓ הושלם"+(best!=null?" · שיא "+best+"%":"") : (best!=null?"שיא "+best+"%":"טרם תורגל");
+    return '<div class="card"><h3>'+t.icon+" "+esc(t.name)+'</h3><span class="badge">'+badge+'</span><p>'+esc(t.desc)+' · '+t.questions.length+' שאלות</p>'+
+      '<div class="row"><button class="btn" data-practice="'+t.id+'">תרגול</button><button class="btn ghost" data-theory="'+t.id+'">סיכום חומר</button></div></div>';
+  }).join("");
+  document.querySelectorAll("[data-practice]").forEach(b=>b.addEventListener("click",()=>startPractice(b.getAttribute("data-practice"))));
+  document.querySelectorAll("[data-theory]").forEach(b=>b.addEventListener("click",()=>showTheory(b.getAttribute("data-theory"))));
+  const m = store.mistakes.filter(id=>questionById(id));
+  $("mistakes-card").classList.toggle("hidden", m.length===0);
+  if(m.length) $("mistakes-text").textContent = "יש לך "+m.length+" שאלות שפספסת בעבר. תרגול חוזר שלהן הוא הדרך הכי מהירה להשתפר.";
+}
+$("btn-mistakes").addEventListener("click",()=>{
+  const items = store.mistakes.map(questionById).filter(Boolean);
+  if(items.length) startSession("mistakes", null, items);
+});
+
+/* ---------- theory ---------- */
+let theoryTopic = null;
+function showTheory(id){
+  const t = topicById(id); theoryTopic = id;
+  $("theory-title").textContent = t.icon+" "+t.name;
+  const th = t.theory;
+  $("theory-body").innerHTML =
+    '<div class="theory-card"><h3>כללים ומשפטים מרכזיים</h3><ul>'+th.rules.map(r=>"<li>"+r+"</li>").join("")+"</ul></div>"+
+    '<div class="theory-card"><h3>שיטת עבודה</h3><ol>'+th.method.map(r=>"<li>"+r+"</li>").join("")+"</ol></div>"+
+    '<div class="theory-card"><h3>דוגמה פתורה</h3><p>'+th.example.q+'</p><div id="example-steps"></div>'+
+    '<button class="btn ghost" id="btn-example-step">הצג את הצעד הבא</button></div>'+
+    '<div class="trap"><b>⚠️ שימו לב:</b> '+th.trap+"</div>";
+  let shown = 0;
+  $("btn-example-step").addEventListener("click",function(){
+    if(shown < th.example.steps.length){
+      const d=document.createElement("div"); d.className="step"; d.innerHTML=th.example.steps[shown];
+      $("example-steps").appendChild(d); shown++;
+      if(shown===th.example.steps.length) this.textContent="סיימנו את הדוגמה ✓";
+    }
+  });
+  showView("theory");
+}
+$("btn-theory-practice").addEventListener("click",()=>startPractice(theoryTopic));
+
+/* ---------- diagrams ---------- */
+function diagramSVG(d){
+  if(!d) return "";
+  if(d.kind==="tri"){
+    let s='<svg width="320" height="215" viewBox="0 0 320 215" role="img" aria-label="שרטוט משולש שווה שוקיים">';
+    if(d.ext) s+='<line x1="160" y1="25" x2="118" y2="-18" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>';
+    s+='<polygon points="160,25 55,180 265,180" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>';
+    s+='<line x1="100" y1="96" x2="112" y2="108" stroke="var(--accent)" stroke-width="3"/><line x1="220" y1="96" x2="208" y2="108" stroke="var(--accent)" stroke-width="3"/>';
+    if(d.alt!==undefined||d.half) s+='<line x1="160" y1="25" x2="160" y2="180" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="160,164 176,164 176,180" fill="none" stroke="var(--accent)" stroke-width="2"/>';
+    if(d.half){ s+='<line x1="104" y1="172" x2="104" y2="188" stroke="var(--accent)" stroke-width="3"/><line x1="212" y1="172" x2="212" y2="188" stroke="var(--accent)" stroke-width="3"/>';
+      s+='<text x="107" y="205" font-size="16" text-anchor="middle">'+esc(d.half)+'</text>'; }
+    if(d.alt) s+='<text x="172" y="105" font-size="16">'+esc(d.alt)+'</text>';
+    if(d.ext) s+='<text x="96" y="18" font-size="16">'+esc(d.ext)+'</text>';
+    s+='<text x="160" y="16" font-size="17" text-anchor="middle">'+esc(d.top||"A")+'</text>';
+    s+='<text x="38" y="200" font-size="17" text-anchor="middle">'+esc(d.left||"B")+'</text>';
+    s+='<text x="282" y="200" font-size="17" text-anchor="middle">'+esc(d.right||"C")+'</text>';
+    s+='<text x="160" y="212" font-size="12" text-anchor="middle" fill="var(--muted)">השרטוט אינו בקנה מידה</text></svg>';
+    return s;
+  }
+  if(d.kind==="par"){
+    let s='<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="שרטוט ישרים מקבילים וחותך">';
+    s+='<line x1="25" y1="55" x2="295" y2="55" stroke="var(--primary)" stroke-width="3"/><line x1="25" y1="145" x2="295" y2="145" stroke="var(--primary)" stroke-width="3"/>';
+    s+='<polyline points="150,47 162,55 150,63" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="150,137 162,145 150,153" fill="none" stroke="var(--accent)" stroke-width="3"/>';
+    s+='<line x1="215" y1="15" x2="105" y2="185" stroke="var(--accent)" stroke-width="3"/>';
+    const pos={corr:[[232,42],[178,132]],alt:[[150,82],[168,132]],same:[[150,82],[138,132]],supp:[[232,42],[138,132]]};
+    const p=pos[d.rel]||pos.corr;
+    s+='<text x="'+p[0][0]+'" y="'+p[0][1]+'" font-size="17" text-anchor="middle">'+esc(d.a||"")+'</text>';
+    s+='<text x="'+p[1][0]+'" y="'+p[1][1]+'" font-size="17" text-anchor="middle">'+esc(d.b||"")+'</text>';
+    s+='<text x="160" y="198" font-size="12" text-anchor="middle" fill="var(--muted)">השרטוט אינו בקנה מידה</text></svg>';
+    return s;
+  }
+  return "";
+}
+
+/* ---------- answer checking ---------- */
+function parseSolutions(str){
+  const s=String(str).trim();
+  if(/אין\s*פתרון|אין$/.test(s)) return "none";
+  const out=[];
+  const pm=s.match(/±\s*(-?\d+(?:\.\d+)?(?:\/\d+)?)/);
+  if(pm){ const v=evalNum(pm[1]); out.push(v,-v); }
+  const rest=s.replace(/±\s*-?\d+(?:\.\d+)?(?:\/\d+)?/g," ");
+  const nums=rest.match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g)||[];
+  nums.forEach(n=>out.push(evalNum(n)));
+  return out;
+}
+function evalNum(n){ if(n.indexOf("/")>=0){ const p=n.split("/"); return parseFloat(p[0])/parseFloat(p[1]); } return parseFloat(n); }
+function setsEqual(a,b){
+  if(a==="none"||b==="none") return a===b;
+  const ua=[...new Set(a.map(v=>Math.round(v*1e6)))], ub=[...new Set(b.map(v=>Math.round(v*1e6)))];
+  if(ua.length!==ub.length) return false;
+  return ua.every(v=>ub.includes(v));
+}
+/* safe expression evaluator for simplified fractions */
+function evalExpr(src,x){
+  const s=String(src).replace(/²/g,"^2").replace(/−/g,"-").replace(/\s+/g,"");
+  if(!/^[0-9xX+\-*/^().]+$/.test(s)||!s) throw new Error("bad");
+  let i=0;
+  function peek(){ return s[i]; }
+  function parseExpr(){ let v=parseTerm(); while(peek()==="+"||peek()==="-"){ const op=s[i++]; const r=parseTerm(); v=op==="+"?v+r:v-r; } return v; }
+  function parseTerm(){ let v=parseFactor();
+    while(true){ const c=peek();
+      if(c==="*"||c==="/"){ i++; const r=parseFactor(); v=c==="*"?v*r:v/r; }
+      else if(c==="("||c==="x"||c==="X"||/[0-9]/.test(c||"")){ v=v*parseFactor(); }
+      else break;
+    } return v; }
+  function parseFactor(){ let v=parseAtom(); if(peek()==="^"){ i++; const e=parseFactor(); v=Math.pow(v,e); } return v; }
+  function parseAtom(){
+    const c=peek();
+    if(c==="-"){ i++; return -parseAtom(); }
+    if(c==="+"){ i++; return parseAtom(); }
+    if(c==="("){ i++; const v=parseExpr(); if(peek()!==")") throw new Error("paren"); i++; return v; }
+    if(c==="x"||c==="X"){ i++; return x; }
+    const m=s.slice(i).match(/^\d+(?:\.\d+)?/);
+    if(m){ i+=m[0].length; return parseFloat(m[0]); }
+    throw new Error("atom");
+  }
+  const v=parseExpr();
+  if(i!==s.length) throw new Error("trailing");
+  return v;
+}
+function checkExpr(q,exprStr,forbStr){
+  let exprOk=false, forbOk=false;
+  try{
+    const points=[-7.3,-2.5,-1,0.4,1,2.7,5,8.1].concat(q.forbidden);
+    exprOk=true;
+    for(const p of points){
+      let tv,sv,tOk=true,sOk=true;
+      try{ tv=evalExpr(q.target,p); if(!isFinite(tv)) tOk=false; }catch(e){ tOk=false; }
+      try{ sv=evalExpr(exprStr,p); if(!isFinite(sv)) sOk=false; }catch(e){ sOk=false; }
+      if(tOk&&!sOk){ exprOk=false; break; }
+      if(tOk&&sOk&&Math.abs(tv-sv)>1e-6){ exprOk=false; break; }
+    }
+  }catch(e){ exprOk=false; }
+  const given=parseSolutions(forbStr);
+  forbOk = given!=="none" && setsEqual(given,q.forbidden);
+  return {ok:exprOk&&forbOk,exprOk:exprOk,forbOk:forbOk};
+}
+function correctAnswerText(q){
+  if(q.type==="choice") return q.correct;
+  if(q.type==="expr") return "הביטוי המצומצם מתקבל בכל צורה שקולה, עם הערכים האסורים: "+q.forbidden.map(v=>"x ≠ "+v).join(", ");
+  if(q.answer==="none") return "אין פתרון";
+  return q.answer.map(v=>"x = "+(Math.abs(v-1/3)<1e-9?"1/3":v)).join(" או ");
+}
+
+/* ---------- sessions ---------- */
+let S=null, timerInt=null;
+function startPractice(topicId){
+  const t=topicById(topicId);
+  const items=[];
+  [1,2,3].forEach(lv=>shuffle(t.questions.filter(q=>q.level===lv)).forEach(q=>items.push({topic:t,q:q})));
+  startSession("practice",topicId,items);
+}
+function startExam(){
+  let items=[];
+  TOPICS.forEach(t=>{ [1,2,3].forEach(lv=>{ const pool=t.questions.filter(q=>q.level===lv); items.push({topic:t,q:pool[Math.floor(Math.random()*pool.length)]}); }); });
+  startSession("exam",null,shuffle(items));
+}
+$("btn-exam").addEventListener("click",startExam);
+function startSession(mode,topicId,items){
+  S={mode:mode,topicId:topicId,items:items,idx:0,records:items.map(()=>({attempts:0,correctFirst:false,correct:false,answered:false,given:null,hints:0,options:null})),secondsLeft:25*60,finished:false};
+  $("quiz-title").textContent = mode==="exam" ? "סימולציית מבחן" : mode==="mistakes" ? "חזרה על טעויות" : topicById(topicId).name;
+  $("timer").classList.toggle("hidden",mode!=="exam");
+  $("exam-dots").classList.toggle("hidden",mode!=="exam");
+  $("btn-hint").classList.toggle("hidden",mode==="exam");
+  stopTimer();
+  if(mode==="exam"){ updateTimer(); timerInt=setInterval(()=>{ S.secondsLeft--; updateTimer(); if(S.secondsLeft<=0) finishSession(true); },1000); }
+  showView("quiz"); renderQuestion();
+}
+function stopTimer(){ if(timerInt){ clearInterval(timerInt); timerInt=null; } }
+function updateTimer(){
+  const m=Math.max(0,Math.floor(S.secondsLeft/60)), s=Math.max(0,S.secondsLeft%60);
+  $("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  $("timer").classList.toggle("low",S.secondsLeft<120);
+}
+$("btn-quit").addEventListener("click",()=>{
+  if(confirm("לצאת מהתרגול? ההתקדמות בסבב הזה לא תישמר.")){ stopTimer(); renderHome(); showView("home"); }
+});
+function currentItem(){ return S.items[S.idx]; }
+function renderQuestion(){
+  const it=currentItem(), q=it.q, rec=S.records[S.idx];
+  $("quiz-counter").textContent="שאלה "+(S.idx+1)+" מתוך "+S.items.length;
+  $("progress-bar").style.width=(S.idx/S.items.length*100)+"%";
+  $("q-level").textContent=it.topic.name+" · רמה: "+LEVELS[q.level];
+  $("q-prompt").textContent=q.prompt;
+  $("q-diagram").innerHTML=diagramSVG(q.diagram);
+  $("q-diagram").classList.toggle("hidden",!q.diagram);
+  $("q-math").innerHTML=q.math||"";
+  $("q-math").classList.toggle("hidden",!q.math);
+  $("q-hint").classList.add("hidden"); $("q-hint").innerHTML="";
+  $("q-feedback").classList.add("hidden"); $("q-feedback").innerHTML="";
+  const area=$("q-input-area"); area.innerHTML="";
+  if(q.type==="choice"){
+    if(!rec.options) rec.options=shuffle(q.options);
+    const div=document.createElement("div"); div.className="options";
+    rec.options.forEach(opt=>{
+      const b=document.createElement("button"); b.className="opt"+(rec.given===opt?" selected":""); b.textContent=opt;
+      b.addEventListener("click",()=>{ rec.given=opt; div.querySelectorAll(".opt").forEach(o=>o.classList.toggle("selected",o.textContent===opt)); });
+      div.appendChild(b);
+    });
+    area.appendChild(div);
+  }else{
+    const keys='<div class="keys">'+["x","²","/","(",")","-","±",","].map(k=>'<button type="button" data-key="'+k+'">'+k+"</button>").join("")+
+      (q.type==="input"?'<button type="button" data-none="1">אין פתרון</button>':"")+"</div>";
+    if(q.type==="expr"){
+      area.innerHTML='<label class="field" for="ans-expr">הביטוי המצומצם (למשל: (x-4)/x או x+3)</label><input class="answer" id="ans-expr" autocomplete="off" placeholder="הקלידו את הביטוי המצומצם">'+
+        '<label class="field" for="ans-forb">ערכים אסורים של x (למשל: 0, -4)</label><input class="answer" id="ans-forb" autocomplete="off" placeholder="הקלידו את הערכים האסורים">'+keys;
+      if(rec.given){ $("ans-expr").value=rec.given.expr||""; $("ans-forb").value=rec.given.forb||""; }
+    }else{
+      area.innerHTML='<label class="field" for="ans">הפתרונות (למשל: x=0, x=5 — אפשר גם ±3 או שבר כמו 1/3)</label><input class="answer" id="ans" autocomplete="off" placeholder="הקלידו את הפתרונות">'+keys;
+      if(rec.given) $("ans").value=rec.given;
+    }
+    let lastInput=area.querySelector("input");
+    area.querySelectorAll("input").forEach(inp=>{
+      inp.addEventListener("focus",()=>lastInput=inp);
+      inp.addEventListener("keydown",e=>{ if(e.key==="Enter") primaryAction(); });
+    });
+    area.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>{
+      const inp=lastInput||area.querySelector("input"); inp.value+=b.getAttribute("data-key"); inp.focus();
+    }));
+    const noneBtn=area.querySelector("[data-none]");
+    if(noneBtn) noneBtn.addEventListener("click",()=>{ $("ans").value="אין פתרון"; });
+    const first=area.querySelector("input"); if(first&&S.mode!=="exam") first.focus();
+  }
+  $("btn-prev").classList.toggle("hidden",S.mode!=="exam"||S.idx===0);
+  $("btn-hint").disabled=false;
+  $("btn-main").textContent = S.mode==="exam" ? (S.idx===S.items.length-1?"הגש מבחן":"השאלה הבאה ←") : "בדוק תשובה";
+  renderDots();
+}
+function renderDots(){
+  if(S.mode!=="exam") return;
+  $("exam-dots").innerHTML=S.items.map((it,i)=>{
+    const r=S.records[i];
+    const answered = r.given!=null && r.given!=="" && !(typeof r.given==="object"&&!r.given.expr&&!r.given.forb);
+    return '<button class="dot'+(i===S.idx?" current":"")+(answered?" answered":"")+'" data-dot="'+i+'">'+(i+1)+"</button>";
+  }).join("");
+  document.querySelectorAll("[data-dot]").forEach(b=>b.addEventListener("click",()=>{ saveExamAnswer(); S.idx=parseInt(b.getAttribute("data-dot")); renderQuestion(); }));
+}
+function readGiven(){
+  const q=currentItem().q;
+  if(q.type==="choice") return S.records[S.idx].given;
+  if(q.type==="expr") return {expr:$("ans-expr").value.trim(),forb:$("ans-forb").value.trim()};
+  return $("ans").value.trim();
+}
+function isEmptyGiven(g){ return g==null||g===""||(typeof g==="object"&&!g.expr&&!g.forb); }
+function evaluate(q,given){
+  if(isEmptyGiven(given)) return {ok:false,empty:true};
+  if(q.type==="choice") return {ok:given===q.correct};
+  if(q.type==="expr") return checkExpr(q,given.expr,given.forb);
+  return {ok:setsEqual(parseSolutions(given),q.answer)};
+}
+$("btn-hint").addEventListener("click",()=>{
+  const q=currentItem().q, rec=S.records[S.idx];
+  rec.hints++;
+  const box=$("q-hint"); box.classList.remove("hidden");
+  if(rec.hints===1) box.innerHTML="💡 <b>רמז:</b> "+esc(q.hint);
+  else box.innerHTML="💡 <b>רמז:</b> "+esc(q.hint)+"<br>💡 <b>רמז נוסף — הצעד הראשון:</b> "+q.steps[0];
+  if(rec.hints>=2) $("btn-hint").disabled=true;
+});
+$("btn-prev").addEventListener("click",()=>{ if(S.idx>0){ saveExamAnswer(); S.idx--; renderQuestion(); } });
+$("btn-main").addEventListener("click",primaryAction);
+function saveExamAnswer(){ S.records[S.idx].given=readGiven(); }
+function primaryAction(){
+  if(!S||S.finished) return;
+  if(S.mode==="exam"){
+    saveExamAnswer();
+    if(S.idx<S.items.length-1){ S.idx++; renderQuestion(); }
+    else{
+      const unanswered=S.records.filter(r=>isEmptyGiven(r.given)).length;
+      if(unanswered>0&&!confirm("נשארו "+unanswered+" שאלות בלי תשובה. להגיש בכל זאת?")) return;
+      finishSession(false);
+    }
+    return;
+  }
+  checkCurrent();
+}
+function checkCurrent(){
+  const it=currentItem(), q=it.q, rec=S.records[S.idx];
+  if(rec.answered){ nextQuestion(); return; }
+  const given=readGiven();
+  if(isEmptyGiven(given)){ alert("קודם הקלידו או בחרו תשובה 🙂"); return; }
+  rec.given=given; rec.attempts++;
+  const res=evaluate(q,given);
+  const fb=$("q-feedback"); fb.classList.remove("hidden");
+  if(res.ok){
+    rec.correct=true; rec.answered=true;
+    if(rec.attempts===1){ rec.correctFirst=true; store.correct++; removeMistake(q.id); }
+    store.answered++; saveStore();
+    fb.className="feedback good";
+    fb.innerHTML="<h3>✓ תשובה נכונה!"+(rec.attempts>1?" (בניסיון השני — כל הכבוד שלא ויתרת)":"")+"</h3>"+solutionHTML(q);
+    lockInputs(q,true);
+    $("btn-main").textContent=S.idx===S.items.length-1?"לסיום":"לשאלה הבאה ←";
+  }else if(rec.attempts===1){
+    let msg="✕ לא בדיוק — יש לך עוד ניסיון אחד. ";
+    if(q.type==="expr"&&res.exprOk&&!res.forbOk) msg+="הביטוי המצומצם נכון, אבל הערכים האסורים לא. בדקו את המכנה המקורי. ";
+    else if(q.type==="expr"&&!res.exprOk&&res.forbOk) msg+="הערכים האסורים נכונים, אבל הביטוי עוד לא מצומצם נכון. ";
+    msg+="אפשר גם להיעזר ברמז 💡";
+    fb.className="feedback bad"; fb.innerHTML="<h3>"+msg+"</h3>";
+  }else{
+    rec.answered=true; store.answered++; addMistake(q.id); saveStore();
+    fb.className="feedback bad";
+    fb.innerHTML="<h3>✕ לא הפעם — נלמד מהדרך</h3><p>התשובה הנכונה: <b>"+esc(correctAnswerText(q))+"</b></p>"+solutionHTML(q);
+    lockInputs(q,false);
+    $("btn-main").textContent=S.idx===S.items.length-1?"לסיום":"לשאלה הבאה ←";
+  }
+  fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function solutionHTML(q){
+  return '<div class="solution"><b>פתרון שלב־אחר־שלב:</b>'+q.steps.map(s=>'<div class="step">'+s+"</div>").join("")+"</div>";
+}
+function lockInputs(q,wasCorrect){
+  document.querySelectorAll("#q-input-area input").forEach(i=>i.disabled=true);
+  document.querySelectorAll("#q-input-area .opt").forEach(o=>{
+    o.disabled=true;
+    if(o.textContent===q.correct) o.classList.add("correct");
+    else if(o.classList.contains("selected")) o.classList.add("wrong");
+  });
+  $("btn-hint").disabled=true;
+}
+function nextQuestion(){
+  if(S.idx<S.items.length-1){ S.idx++; renderQuestion(); }
+  else finishSession(false);
+}
+function addMistake(id){ if(!store.mistakes.includes(id)) store.mistakes.push(id); }
+function removeMistake(id){ store.mistakes=store.mistakes.filter(m=>m!==id); }
+
+function finishSession(timedOut){
+  if(!S||S.finished) return;
+  S.finished=true; stopTimer();
+  if(S.mode==="exam"){
+    S.records.forEach((rec,i)=>{
+      const q=S.items[i].q;
+      rec.correct=evaluate(q,rec.given).ok;
+      rec.correctFirst=rec.correct;
+      if(!isEmptyGiven(rec.given)) store.answered++;
+      if(rec.correct){ store.correct++; removeMistake(q.id); } else addMistake(q.id);
+    });
+  }
+  const total=S.items.length;
+  const correctCount=S.records.filter(r=>r.correct).length;
+  const firstCount=S.records.filter(r=>r.correctFirst).length;
+  const pct=Math.round(correctCount/total*100);
+  if(S.mode==="practice"){
+    const firstPct=Math.round(firstCount/total*100);
+    if(store.best[S.topicId]==null||firstPct>store.best[S.topicId]) store.best[S.topicId]=firstPct;
+    store.done[S.topicId]=true;
+  }
+  if(S.mode==="exam"&&(store.examBest==null||pct>store.examBest)) store.examBest=pct;
+  saveStore();
+  $("results-title").textContent=S.mode==="exam"?"ציון הסימולציה":S.mode==="mistakes"?"תוצאת חזרת הטעויות":"התוצאה שלך";
+  $("results-score").textContent=pct+"%";
+  let msg=correctCount+" מתוך "+total+" תשובות נכונות";
+  if(S.mode==="practice"&&firstCount!==correctCount) msg+=" ("+firstCount+" בניסיון ראשון)";
+  if(timedOut) msg+=" · הזמן נגמר, והמבחן הוגש אוטומטית";
+  msg+= pct>=90?" · מצוין! ככה ניגשים למבחן 🏆":pct>=75?" · עבודה יפה, עוד קצת וזה מושלם 💪":pct>=50?" · התקדמות טובה — שווה לחזור על הטעויות 🔁":" · לא נורא, בדיוק בשביל זה מתרגלים. עברו על הפתרונות ונסו שוב 🌱";
+  $("results-text").textContent=msg;
+  if(S.mode==="exam"){
+    const rows=TOPICS.map(t=>{
+      const idxs=S.items.map((it,i)=>it.topic.id===t.id?i:-1).filter(i=>i>=0);
+      const c=idxs.filter(i=>S.records[i].correct).length;
+      return "<tr><td>"+t.icon+" "+esc(t.name)+"</td><td>"+c+" / "+idxs.length+"</td></tr>";
+    }).join("");
+    $("results-breakdown").innerHTML='<table class="breakdown"><tr><th>נושא</th><th>נכונות</th></tr>'+rows+"</table>";
+  }else $("results-breakdown").innerHTML="";
+  $("results-review").innerHTML=S.items.map((it,i)=>{
+    const q=it.q, rec=S.records[i];
+    return '<details class="review"><summary><span class="'+(rec.correct?"ok":"no")+'">'+(rec.correct?"✓":"✕")+"</span> שאלה "+(i+1)+" · "+esc(it.topic.name)+" · "+LEVELS[q.level]+"</summary>"+
+      "<p>"+esc(q.prompt)+"</p>"+(q.diagram?'<div class="diagram">'+diagramSVG(q.diagram)+"</div>":"")+(q.math?'<div class="q-math">'+q.math+"</div>":"")+
+      "<p>התשובה הנכונה: <b>"+esc(correctAnswerText(q))+"</b></p>"+solutionHTML(q)+"</details>";
+  }).join("");
+  const mistakes=S.items.filter((it,i)=>!S.records[i].correct);
+  $("btn-retry-mistakes").classList.toggle("hidden",mistakes.length===0);
+  $("btn-retry-mistakes").onclick=()=>startSession("mistakes",null,mistakes);
+  $("btn-again").onclick=()=>{
+    if(S.mode==="exam") startExam();
+    else if(S.mode==="mistakes") startSession("mistakes",null,S.items);
+    else startPractice(S.topicId);
+  };
+  showView("results");
+  if(pct>=80) celebrate();
+}
+function celebrate(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c=$("confetti"); c.classList.remove("hidden");
+  c.width=innerWidth; c.height=innerHeight;
+  const ctx=c.getContext("2d");
+  const colors=["#0d5e6e","#1595ad","#f2c14e","#1c8a4d","#e2725b"];
+  const parts=Array.from({length:130},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,w:6+Math.random()*7,h:8+Math.random()*8,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,rot:Math.random()*Math.PI,color:colors[Math.floor(Math.random()*colors.length)]}));
+  let frames=0;
+  (function tick(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{ p.y+=p.vy; p.x+=p.vx; p.rot+=0.05;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+    if(++frames<170) requestAnimationFrame(tick); else c.classList.add("hidden");
+  })();
+}
+
+/* ---------- download / copy ---------- */
+function pageCode(){ return "<!DOCTYPE html>\n"+document.documentElement.outerHTML; }
+$("btn-download").addEventListener("click",()=>{
+  const blob=new Blob([pageCode()],{type:"text/html;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="math_practice_final.html"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+$("btn-copy").addEventListener("click",async function(){
+  try{ await navigator.clipboard.writeText(pageCode()); this.textContent="הקוד הועתק ✓"; }
+  catch(e){ this.textContent="ההעתקה נכשלה — נסו להוריד את הקובץ"; }
+  setTimeout(()=>this.textContent="העתק את הקוד",2500);
+});
+
+renderHome();
+</script>
+</body>
+</html>
