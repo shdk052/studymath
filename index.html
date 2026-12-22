@@ -135,10 +135,6 @@ table.breakdown td,table.breakdown th{border-bottom:1px solid var(--line);paddin
     <p id="mistakes-text"></p>
     <button class="btn" id="btn-mistakes">תרגל את הטעויות שלי</button>
   </div>
-  <div class="footer-actions">
-    <button class="btn ghost" id="btn-download">הורד את קובץ ה־HTML</button>
-    <button class="btn ghost" id="btn-copy">העתק את הקוד</button>
-  </div>
 </section>
 
 <section id="view-theory" class="hidden">
@@ -631,19 +627,6 @@ function celebrate(){
     if(++frames<170) requestAnimationFrame(tick); else c.classList.add("hidden");
   })();
 }
-
-/* ---------- download / copy ---------- */
-function pageCode(){ return "<!DOCTYPE html>\n"+document.documentElement.outerHTML; }
-$("btn-download").addEventListener("click",()=>{
-  const blob=new Blob([pageCode()],{type:"text/html;charset=utf-8"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="math_practice_final.html"; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-});
-$("btn-copy").addEventListener("click",async function(){
-  try{ await navigator.clipboard.writeText(pageCode()); this.textContent="הקוד הועתק ✓"; }
-  catch(e){ this.textContent="ההעתקה נכשלה — נסו להוריד את הקובץ"; }
-  setTimeout(()=>this.textContent="העתק את הקוד",2500);
-});
 
 renderHome();
 </script>
